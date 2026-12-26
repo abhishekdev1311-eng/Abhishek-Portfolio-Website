@@ -1,0 +1,311 @@
+/* Google Font Import */
+@import url('https://googleapis.com');
+
+:root {
+  --bg-color: #090d16;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-1: #00f2fe;
+  --accent-2: #4facfe;
+  --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.7;
+  /* Subtle background glow */
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 75%, rgba(79, 172, 254, 0.08), transparent 25%);
+}
+
+/* Sticky Glass Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(9, 13, 22, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 1rem 0;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--accent-1);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Hero / Header Section */
+header {
+  max-width: 900px;
+  margin: 4rem auto 2rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+header h1:first-of-type {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent-1);
+  margin-bottom: 0.5rem;
+}
+
+header h1:last-of-type {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.2rem;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Main Container & Sections */
+main, form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 242, 254, 0.3);
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  border-bottom: 3px solid var(--accent-2);
+  padding-bottom: 0.3rem;
+}
+
+/* Hobbies & Skills Badges */
+#hobbies ul, #skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+#hobbies li, #skills li {
+  background: rgba(79, 172, 254, 0.1);
+  border: 1px solid rgba(79, 172, 254, 0.3);
+  color: var(--accent-1);
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#hobbies li:hover, #skills li:hover {
+  background: var(--gradient);
+  color: #090d16;
+  font-weight: 600;
+  transform: scale(1.05);
+}
+
+/* Education Timeline Style */
+#education h3 {
+  color: var(--accent-1);
+  font-size: 1.2rem;
+  margin-top: 1.2rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent-2);
+}
+
+#education p {
+  color: var(--text-muted);
+  padding-left: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Projects Grid */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+#projects h2 {
+  grid-column: 1 / -1;
+}
+
+#projects article {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+#projects article:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--accent-1);
+  transform: translateY(-5px);
+}
+
+#projects h3 {
+  color: var(--accent-1);
+  margin-bottom: 0.5rem;
+}
+
+#projects p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Contact Info Links */
+#contact p {
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+}
+
+#contact a {
+  color: var(--accent-1);
+  text-decoration: none;
+}
+
+#contact a:hover {
+  text-decoration: underline;
+}
+
+/* Contact Form Styling */
+form {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  margin-top: 1rem;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+button[type="submit"] {
+  margin-top: 1.8rem;
+  padding: 1rem;
+  background: var(--gradient);
+  border: none;
+  border-radius: 8px;
+  color: #090d16;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive Mobile Tweaks */
+@media (max-width: 600px) {
+  header h1:last-of-type {
+    font-size: 2.4rem;
+  }
+  nav ul {
+    gap: 1rem;
+  }
+  section, form {
+    padding: 1.5rem;
+  }
+}
